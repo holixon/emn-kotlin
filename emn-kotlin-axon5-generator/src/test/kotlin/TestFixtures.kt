@@ -1,6 +1,6 @@
 package io.holixon.emn.generation
 
-import com.facebook.ktfmt.format.Formatter
+import org.jetbrains.kotlinx.ktfmt.format.Formatter
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import com.squareup.kotlinpoet.CodeBlock
