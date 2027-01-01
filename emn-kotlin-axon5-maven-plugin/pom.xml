@@ -20,7 +20,7 @@
     <maven-plugin-api.version>3.10.3</maven-plugin-api.version>
     <maven-plugin-annotations.version>3.16.0</maven-plugin-annotations.version>
     <mojo-executor.version>2.4.0</mojo-executor.version>
-    <ktfmt.version>0.61</ktfmt.version>
+    <ktfmt.version>0.64</ktfmt.version>
     <itf.version>0.13.1</itf.version>
   </properties>
 
@@ -92,6 +92,12 @@
       <groupId>com.facebook</groupId>
       <artifactId>ktfmt</artifactId>
       <version>${ktfmt.version}</version>
+    </dependency>
+    <!-- ktfmt 0.64 relies on the Kotlin compiler's internal 2.3.20 APIs. -->
+    <dependency>
+      <groupId>org.jetbrains.kotlin</groupId>
+      <artifactId>kotlin-compiler-embeddable</artifactId>
+      <version>2.3.20</version>
     </dependency>
 
     <dependency>

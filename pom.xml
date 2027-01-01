@@ -5,7 +5,7 @@
   <parent>
     <groupId>io.toolisticon.maven.parent</groupId>
     <artifactId>maven-parent-kotlin-base</artifactId>
-    <version>2025.11.0</version>
+    <version>2026.12.1</version>
     <relativePath />
   </parent>
 
@@ -20,7 +20,7 @@
 
   <properties>
     <axon.version>5.0.0-preview</axon.version>
-    <instancio.version>6.2.1</instancio.version>
+    <instancio.version>6.2.2</instancio.version>
   </properties>
 
   <modules>
