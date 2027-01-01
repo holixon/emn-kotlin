@@ -93,11 +93,11 @@
       <artifactId>ktfmt</artifactId>
       <version>${ktfmt.version}</version>
     </dependency>
-    <!-- ktfmt 0.61 relies on the Kotlin compiler's internal 2.2.0 APIs. -->
+    <!-- ktfmt 0.64 relies on the Kotlin compiler's internal 2.3.20 APIs. -->
     <dependency>
       <groupId>org.jetbrains.kotlin</groupId>
       <artifactId>kotlin-compiler-embeddable</artifactId>
-      <version>2.2.0</version>
+      <version>2.3.20</version>
     </dependency>
 
     <dependency>
