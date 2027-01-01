@@ -1,7 +1,7 @@
 package io.holixon.emn.example.university.faculty.write.renamecourse
 
 import io.holixon.emn.example.university.faculty.type.course.CourseId
-import org.axonframework.commandhandling.configuration.CommandHandlingModule
+import org.axonframework.messaging.commandhandling.configuration.CommandHandlingModule
 import org.axonframework.eventsourcing.configuration.EventSourcedEntityModule
 import org.axonframework.eventsourcing.configuration.EventSourcingConfigurer
 
@@ -9,7 +9,7 @@ import org.axonframework.eventsourcing.configuration.EventSourcingConfigurer
 fun EventSourcingConfigurer.configureRenameCourse(): EventSourcingConfigurer {
   val stateEntity =
     EventSourcedEntityModule
-      .annotated(
+      .autodetected(
         CourseId::class.java,
         RenameCourseCommandHandler.State::class.java
       )
@@ -18,7 +18,7 @@ fun EventSourcingConfigurer.configureRenameCourse(): EventSourcingConfigurer {
   val commandHandlingModule = CommandHandlingModule
     .named("RenameCourse")
     .commandHandlers()
-    .annotatedCommandHandlingComponent { RenameCourseCommandHandler() }
+    .autodetectedCommandHandlingComponent { RenameCourseCommandHandler() }
   //.commandHandlingComponent(
   //    handlingComponentBuilder
   //  )

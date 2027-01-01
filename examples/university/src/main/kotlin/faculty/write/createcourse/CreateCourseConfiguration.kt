@@ -1,7 +1,7 @@
 package io.holixon.emn.example.university.faculty.write.createcourse
 
 import io.holixon.emn.example.university.faculty.type.course.CourseId
-import org.axonframework.commandhandling.configuration.CommandHandlingModule
+import org.axonframework.messaging.commandhandling.configuration.CommandHandlingModule
 import org.axonframework.eventsourcing.configuration.EventSourcedEntityModule
 import org.axonframework.eventsourcing.configuration.EventSourcingConfigurer
 
@@ -9,7 +9,7 @@ import org.axonframework.eventsourcing.configuration.EventSourcingConfigurer
 fun EventSourcingConfigurer.configureCreateCourse(): EventSourcingConfigurer {
   val stateEntity =
     EventSourcedEntityModule
-      .annotated(
+      .autodetected(
         CourseId::class.java,
         CreateCourseCommandHandler.State::class.java
       )
@@ -17,7 +17,7 @@ fun EventSourcingConfigurer.configureCreateCourse(): EventSourcingConfigurer {
   val commandHandlingModule = CommandHandlingModule
     .named("CreateCourse")
     .commandHandlers()
-    .annotatedCommandHandlingComponent { CreateCourseCommandHandler() }
+    .autodetectedCommandHandlingComponent { CreateCourseCommandHandler() }
 
   return this.registerEntity(stateEntity)
     .registerCommandHandlingModule(commandHandlingModule)

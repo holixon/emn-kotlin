@@ -4,6 +4,7 @@ import io.holixon.emn.example.university.UniversityAxonApplication
 import io.holixon.emn.example.university.faculty.events.CourseCreated
 import io.holixon.emn.example.university.faculty.events.CourseRenamed
 import io.holixon.emn.example.university.faculty.type.course.CourseId
+import org.axonframework.modelling.repository.EntityNotFoundException
 import org.axonframework.test.fixture.AxonTestFixture
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -27,7 +28,7 @@ internal class RenameCoursePolymorphCommandHandlerTest {
       .`when`()
       .command(RenameCourse(courseId, "Event Sourcing in Practice"))
       .then()
-      .exception(RuntimeException::class.java, "Course with given id does not exist")
+      .exception(EntityNotFoundException::class.java, "No entity found for identifier [$courseId].")
       .noEvents()
   }
 

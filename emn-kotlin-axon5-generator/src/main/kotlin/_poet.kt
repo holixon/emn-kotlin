@@ -26,12 +26,12 @@ import io.toolisticon.kotlin.generation.poet.CodeBlockBuilder.Companion.codeBloc
 import io.toolisticon.kotlin.generation.spec.KotlinAnnotationSpec
 import io.toolisticon.kotlin.generation.spec.KotlinAnnotationSpecSupplier
 import io.toolisticon.kotlin.generation.support.CodeBlockArray
-import org.axonframework.commandhandling.annotations.CommandHandler
-import org.axonframework.eventsourcing.annotations.EventSourcedEntity
-import org.axonframework.eventsourcing.annotations.EventSourcingHandler
-import org.axonframework.eventsourcing.annotations.EventTag
-import org.axonframework.modelling.annotations.InjectEntity
-import org.axonframework.modelling.annotations.TargetEntityId
+import org.axonframework.messaging.commandhandling.annotation.CommandHandler
+import org.axonframework.eventsourcing.annotation.EventSourcedEntity
+import org.axonframework.eventsourcing.annotation.EventSourcingHandler
+import org.axonframework.eventsourcing.annotation.EventTag
+import org.axonframework.modelling.annotation.InjectEntity
+import org.axonframework.modelling.annotation.TargetEntityId
 import java.util.function.Supplier
 
 data class InjectEntityAnnotation(val idProperty: String? = null) : KotlinAnnotationSpecSupplier {
@@ -69,7 +69,7 @@ data class EventSourcedEntityAnnotation(val key: MemberName, val concreteTypes: 
 
 @OptIn(ExperimentalKotlinPoetApi::class)
 data class EventSourcedAnnotation(val key: MemberName, val idType: ClassName) : KotlinAnnotationSpecSupplier {
-  override fun spec(): KotlinAnnotationSpec = buildAnnotation(ClassName("org.axonframework.spring.stereotype", "EventSourced")) {
+  override fun spec(): KotlinAnnotationSpec = buildAnnotation(ClassName("org.axonframework.extension.spring.stereotype", "EventSourced")) {
     addMember("tagKey = %M", key)
     addMember("idType = %T::class", idType)
   }

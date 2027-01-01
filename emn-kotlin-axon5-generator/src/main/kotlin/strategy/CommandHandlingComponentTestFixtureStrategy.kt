@@ -31,7 +31,7 @@ class CommandHandlingComponentTestFixtureStrategy : KotlinFileSpecListStrategy<E
   companion object {
     val JUNIT_TEST = buildAnnotation(ClassName("org.junit.jupiter.api", "Test"))
     val AXON_FIXTURE = ClassName("org.axonframework.test.fixture", "AxonTestFixture")
-    val AXON_SETUP = ClassName("org.axonframework.test.fixture", "AxonTestPhase", "SetUp")
+    val AXON_SETUP = ClassName("org.axonframework.test.fixture", "AxonTestPhase", "Setup")
     val AXON_GIVEN = ClassName("org.axonframework.test.fixture", "AxonTestPhase", "Given")
     val AXON_WHEN = ClassName("org.axonframework.test.fixture", "AxonTestPhase", "When")
     val AXON_THEN = ClassName("org.axonframework.test.fixture", "AxonTestPhase", "Then")

@@ -19,7 +19,7 @@
   <packaging>pom</packaging>
 
   <properties>
-    <axon.version>5.0.0-preview</axon.version>
+    <axon.version>5.4.4</axon.version>
     <instancio.version>6.2.2</instancio.version>
     <kotlin.compiler.apiVersion>2.3</kotlin.compiler.apiVersion>
     <kotlin.compiler.languageVersion>2.3</kotlin.compiler.languageVersion>

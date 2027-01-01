@@ -26,9 +26,10 @@ import io.toolisticon.kotlin.generation.KotlinCodeGeneration.name.simpleName
 import io.toolisticon.kotlin.generation.spec.KotlinFileSpecList
 import io.toolisticon.kotlin.generation.spi.strategy.KotlinFileSpecListStrategy
 import io.toolisticon.kotlin.generation.support.GeneratedAnnotation
-import org.axonframework.eventhandling.gateway.EventAppender
-import org.axonframework.eventsourcing.annotations.EventSourcingHandler
-import org.axonframework.eventsourcing.annotations.reflection.EntityCreator
+import org.axonframework.messaging.eventhandling.gateway.EventAppender
+import org.axonframework.eventsourcing.annotation.EventSourcingHandler
+import org.axonframework.eventsourcing.annotation.reflection.EntityCreator
+import java.util.Optional
 
 private val logger = KotlinLogging.logger {}
 
@@ -117,14 +118,14 @@ class CommandHandlingComponentStrategy : KotlinFileSpecListStrategy<EmnGeneratio
             this.addParameter("command", commandPoetType.typeName)
 
             this.addParameter(
-              buildParameter("state", stateClassName) {
+              buildParameter("state", Optional::class.asClassName().parameterizedBy(stateClassName)) {
                 addAnnotation(InjectEntityAnnotation(idProperty))
               }
             )
 
             this.addParameter("eventAppender", EventAppender::class)
 
-            addStatement("eventAppender.append(state.decide(command))")
+            addStatement("eventAppender.append(state.orElseGet { %T() }.decide(command))", stateClassName)
           }
         )
       }
